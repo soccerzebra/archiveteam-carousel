@@ -19,7 +19,7 @@ ARG WGET_AT_VERSION=1.21.3-at.20261026.01
 # ---------------------------------------------------------------------------------------------
 # wget-at build
 # ---------------------------------------------------------------------------------------------
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS wget-at
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS wget-at
 ARG WGET_AT_COMMIT
 ARG WGET_AT_VERSION
 ENV LC_ALL=C DEBIAN_FRONTEND=noninteractive
@@ -116,7 +116,7 @@ RUN set -eux \
 # ---------------------------------------------------------------------------------------------
 # CA bundle wget-at is configured with (newer than bookworm's, as in ArchiveTeam's image)
 # ---------------------------------------------------------------------------------------------
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS certs
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS certs
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
@@ -124,7 +124,7 @@ RUN apt-get update \
 # ---------------------------------------------------------------------------------------------
 # Runtime
 # ---------------------------------------------------------------------------------------------
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 ARG WGET_AT_COMMIT
 ARG WGET_AT_VERSION
 LABEL io.archiveteam.wget-at.version="${WGET_AT_VERSION}" \
